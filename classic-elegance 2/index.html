@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Demo Elegant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- =====================================
+       COVER UNDANGAN
+  ====================================== -->
+
+  <section id="cover" class="cover">
+
+    <video class="cover-video" autoplay muted loop playsinline>
+      <source src="assets/1. cover.mp4" type="video/mp4">
+    </video>
+
+    <div class="cover-content">
+
+      <p class="guest-label">Kepada Yth.</p>
+
+      <h2 id="guestName">Tamu Undangan</h2>
+
+      <button
+        type="button"
+        id="openInvitation"
+        class="image-button open-button"
+        aria-label="Buka Undangan"
+      >
+        <img
+          src="assets/open.png"
+          alt="Buka Undangan"
+        >
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================
+       ISI UNDANGAN
+  ====================================== -->
+
+  <main id="mainInvitation" class="invitation hidden">
+
+
+    <!-- 1. VIDEO OPENING -->
+
+    <section class="video-section">
+
+      <video class="section-video" muted playsinline preload="auto">
+        <source src="assets/2. surah.mp4" type="video/mp4">
+      </video>
+
+    </section>
+
+    <!-- 3. VIDEO MEMPELAI -->
+
+    <section class="video-section">
+
+      <video class="section-video" muted playsinline preload="auto">
+        <source src="assets/3. couple.mp4" type="video/mp4">
+      </video>
+
+    </section>
+
+
+    <!-- 4. VIDEO SAVE THE DATE + COUNTDOWN -->
+
+    <section class="video-section overlay-section save-date-section">
+
+      <video class="section-video" muted playsinline preload="auto">
+        <source src="assets/4. save the date.mp4" type="video/mp4">
+      </video>
+
+      <!-- COUNTDOWN MENIMPA VIDEO CANVA -->
+
+      <div class="countdown-overlay">
+
+        <div class="countdown-item">
+          <span id="days">00</span>
+          <small>Hari</small>
+        </div>
+
+        <div class="countdown-item">
+          <span id="hours">00</span>
+          <small>Jam</small>
+        </div>
+
+        <div class="countdown-item">
+          <span id="minutes">00</span>
+          <small>Menit</small>
+        </div>
+
+        <div class="countdown-item">
+          <span id="seconds">00</span>
+          <small>Detik</small>
+        </div>
+
+      </div>
+
+      <!-- TOMBOL PNG GOOGLE MAPS -->
+
+      <a
+        href="https://maps.app.goo.gl/UKMyAzwxLqCT4Mwf9"
+        class="image-button maps-button"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Lihat lokasi Google Maps"
+      >
+        <img
+          src="assets/gmaps.png"
+          alt="Google Maps"
+        >
+      </a>
+
+    </section>
+
+    <!-- 5. OUR STORY -->
+
+    <section class="video-section">
+
+      <video class="section-video" muted playsinline preload="auto">
+        <source src="assets/5. our gallery.mp4" type="video/mp4">
+      </video>
+
+    </section>
+
+
+    <!-- =====================================
+         7. VIDEO WEDDING GIFT
+    ====================================== -->
+
+    <section class="video-section overlay-section gift-section">
+
+      <video class="section-video" muted playsinline preload="auto">
+        <source src="assets/6. love gift.mp4" type="video/mp4">
+      </video>
+
+
+      <!-- NOMOR REKENING 1 -->
+
+      <span id="accountNumber1" class="account-number">
+        1234567
+      </span>
+
+      <button
+        type="button"
+        id="copyAccount1"
+        class="image-button gift-button tombol-gift-1"
+        aria-label="Salin nomor rekening 1"
+      >
+        <img
+          src="assets/norek.png"
+          alt="Salin Nomor Rekening"
+        >
+      </button>
+
+       <!-- NOMOR REKENING 2 -->
+
+      <span id="accountNumber2" class="account-number">
+        5555555
+      </span>
+
+      <button
+        type="button"
+        id="copyAccount2"
+        class="image-button gift-button tombol-gift-2"
+        aria-label="Salin nomor rekening 2"
+      >
+        <img
+          src="assets/norek.png"
+          alt="Salin Nomor Rekening"
+        >
+      </button>
+
+      <p id="copyMessage" class="copy-message" aria-live="polite"></p>
+
+    </section>
+
+       <!-- =====================================
+         6. SECTION KHUSUS RSVP
+    ====================================== -->
+
+    <section class="rsvp-section" id="rsvpSection">
+
+      <div class="rsvp-container">
+
+        <div class="section-heading">
+          <span class="section-subtitle">Aul & Sain</span>
+
+        </div>
+
+
+        <!-- FORM RSVP -->
+
+        <form id="rsvpForm">
+
+          <div class="form-group">
+
+            <label for="name">Nama Lengkap</label>
+
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Masukkan nama lengkap"
+              maxlength="100"
+              required
+            >
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="attendance">Konfirmasi Kehadiran</label>
+
+            <select
+              id="attendance"
+              name="attendance"
+              required
+            >
+              <option value="">Pilih kehadiran</option>
+              <option value="Hadir">Hadir</option>
+              <option value="Tidak Hadir">Tidak Hadir</option>
+            </select>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="message">Ucapan dan Doa</label>
+
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              placeholder="Tuliskan ucapan dan doa untuk kedua mempelai..."
+              maxlength="1000"
+              required
+            ></textarea>
+
+          </div>
+
+
+          <button type="submit" id="submitRSVP">
+            Kirim Konfirmasi
+          </button>
+
+          <p id="rsvpStatus" class="rsvp-status" aria-live="polite"></p>
+
+        </form>
+
+
+        <!-- GUESTBOOK -->
+
+        <div class="guestbook">
+
+          <div class="section-heading">
+
+            <span class="section-subtitle">Ucapan dan Doa</span>
+
+
+
+            <p>
+              Terima kasih atas doa dan ucapan hangat untuk kami.
+            </p>
+
+          </div>
+
+
+          <div id="guestMessages" class="guest-messages">
+
+            <p class="guestbook-loading">
+              Memuat ucapan...
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =====================================
+         8. VIDEO CLOSING
+    ====================================== -->
+
+    <section class="video-section">
+
+      <video class="section-video" muted playsinline preload="auto">
+        <source src="assets/7. closing.mp4" type="video/mp4">
+      </video>
+
+    </section>
+
+
+  </main>
+
+
+  <!-- =====================================
+       MUSIK MP3
+  ====================================== -->
+
+  <audio id="weddingMusic" loop preload="auto">
+    <source src="assets/music.m4a" type="audio/mpeg">
+  </audio>
+
+
+  <!-- TOMBOL KONTROL MUSIK -->
+
+  <button
+    type="button"
+    id="musicToggle"
+    class="music-toggle hidden"
+    aria-label="Putar atau hentikan musik"
+  >
+    ♫
+  </button>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>

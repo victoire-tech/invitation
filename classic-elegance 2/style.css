@@ -1,0 +1,784 @@
+/* =====================================
+   RESET
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #736458;
+}
+
+
+.agrave-pro-regular {
+  font-family: "Agrave Pro", cursive;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+/* =====================================
+   COVER UNDANGAN
+===================================== */
+
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #e2caa7;
+  overflow: hidden;
+
+  opacity: 1;
+  visibility: visible;
+
+  transition:
+    opacity 1.3s ease,
+    transform 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 1.3s;
+}
+
+/* ANIMASI BUKA UNDANGAN */
+.cover.opening {
+  opacity: 0;
+  transform: scale(1.05);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* VIDEO COVER */
+.cover-video {
+  display: block;
+
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+
+  aspect-ratio: 9 / 16;
+
+  object-fit: contain;
+  object-position: center;
+}
+
+/* KONTEN COVER */
+.cover-content {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  pointer-events: none;
+}
+
+/* SEMBUNYIKAN LABEL KARENA SUDAH ADA DI CANVA */
+.guest-label {
+  display: none;
+}
+
+/* NAMA TAMU */
+#guestName {
+  position: absolute;
+
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 85%;
+  margin: 0;
+
+  text-align: center;
+
+  color: #7f5c1a;
+  font-size: clamp(20px, 4vw, 23px);
+  font-weight: bold;
+  font-family:'playfair display', cursive;
+
+  overflow-wrap: anywhere;
+  text-shadow: none;
+}
+
+/* TOMBOL BUKA UNDANGAN */
+.open-button {
+  position: absolute;
+  z-index: 20;
+
+  top: 65%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 13%;
+  max-width: 250px;
+
+  padding: 0;
+  margin: 0;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.open-button img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* TAMPILAN HP */
+@media screen and (max-width: 767px) {
+  .cover {
+    width: 100vw;
+    height: 100dvh;
+  }
+
+  .cover-video {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  #guestName {
+    top: 81%;
+    font-size: clamp(17px, 5vw, 22px);
+  }
+
+  .open-button {
+    top: 90%;
+    width: 40%;
+    max-width: 300px;
+  }
+
+  .open-button img {
+    width: 100%;
+  }
+}
+
+
+/* =====================================
+   TOMBOL GAMBAR PNG
+===================================== */
+
+.image-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  border: none;
+  padding: 0;
+  background: transparent;
+
+  cursor: pointer;
+  text-decoration: none;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.image-button img {
+  display: block;
+  width: 150%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.open-button:active {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+
+
+/* =====================================
+   MAIN INVITATION
+===================================== */
+
+.hidden {
+  display: none !important;
+}
+
+.invitation {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  background: #e2caa7;
+}
+
+.invitation.show {
+  display: flex;
+  animation: invitationAppear 1.2s ease both;
+}
+
+@keyframes invitationAppear {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =====================================
+   VIDEO SECTION 9:16
+===================================== */
+
+.video-section {
+  position: relative;
+
+  width: 100%;
+  max-width: 540px;
+
+  aspect-ratio: 9 / 16;
+
+  margin: 0 auto;
+  overflow: hidden;
+
+  background: #171717;
+}
+
+.section-video {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  background: #171717;
+}
+
+
+
+/* =====================================
+   COUNTDOWN
+===================================== */
+
+.countdown-overlay {
+  position: absolute;
+  z-index: 5;
+
+  top: 17%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.countdown-item {
+  width: 85px;
+  height: 85px;
+  flex-basis: 85px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: #7f5c1a;
+  border: 1px solid #bd8985;
+  border-radius: 100%;
+
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+
+.countdown-item span {
+  font-family: 'Agrave Pro', cursive;
+  font-size: 27px;
+  font-weight: bold;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.countdown-item small {
+  font-family: 'Agrave Pro', cursive;
+  font-size: 15px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-top: 4px;
+}
+
+/* KHUSUS HP */
+@media (max-width: 900px) {
+  .countdown-overlay {
+    gap: 14px;
+    width: 200%;
+  }
+
+  .countdown-item {
+    width: 100px;
+    height: 65px;
+    flex-basis: 65px;
+    border-radius: 50%;
+    padding: 7px 2px;
+  }
+
+  .countdown-item span {
+    font-size: 15px;
+  }
+
+  .countdown-item small {
+    font-size: 10px;
+  }
+}
+
+/* =====================================
+   GOOGLE MAPS OVERLAY
+===================================== */
+
+.maps-button {
+  position: absolute;
+
+  /* UBAH POSISI SESUAI VIDEO CANVA */
+  top: 96%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 150px;
+  max-width: 80%;
+
+  z-index: 5;
+}
+
+.maps-button:active {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+
+/* =====================================
+   RSVP SECTION
+===================================== */
+
+.rsvp-section {
+  width: 100%;
+  max-width: 540px;
+
+  margin: 0 auto;
+  padding: 55px 22px;
+
+  background: #e2caa7;
+  color: #000000;
+}
+
+.rsvp-container {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.section-subtitle {
+  display: block;
+  margin-bottom: 10px;
+
+  color: #000000;
+  font-family: 'Agrave Pro', cursive;
+  font-weight:bolder;
+  font-size: 40px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  margin-bottom: 12px;
+
+  color: #e2caa7;
+  font-family: 'Agrave Pro', cursive;
+  font-size: clamp(25px, 6vw, 34px);
+  font-weight: normal;
+}
+
+.section-heading p {
+  color: #000000;
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: 'Agrave Pro', cursive;
+}
+
+
+/* =====================================
+   FORM RSVP
+===================================== */
+
+#rsvpForm {
+  width: 100%;
+  padding: 23px 18px;
+
+  background: rgb(255, 255, 255);
+  border: 1px solid #e2caa7;
+  border-radius: 14px;
+}
+
+.form-group {
+  margin-bottom: 19px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: #000000;
+  font-size: 20px;
+  font-weight: bolder;
+  font-family: 'Agrave Pro', cursive;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 13px;
+
+  border: 1px solid #000000;
+  border-radius: 8px;
+
+  background: #fffdf9;
+  color: #000000;
+
+  font-family: 'agrave pro', cursive;
+  font-size: 18px;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #6a0000;
+  box-shadow: 0 0 0 2px #000000(164, 123, 85, 0.12);
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+#submitRSVP {
+  width: 100%;
+  padding: 13px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #e2caa7;
+  color: rgb(0, 0, 0);
+
+  font-size: 14px;
+  font-weight: bold;
+  font-family: 'Agrave Pro', cursive;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#submitRSVP:hover {
+  background: #ffffff;
+}
+
+#submitRSVP:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.rsvp-status {
+  min-height: 20px;
+  margin-top: 13px;
+
+  color: #ffffff;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* =====================================
+   GUESTBOOK
+===================================== */
+
+.guestbook {
+  margin-top: 55px;
+}
+
+.guestbook .section-heading {
+  margin-bottom: 22px;
+}
+
+.guest-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.guestbook-loading,
+.guestbook-empty {
+  padding: 20px 10px;
+  color: rgb(0, 0, 0);
+  text-align: center;
+  font-size: 13px;
+}
+
+.message-card {
+  padding: 17px;
+
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #000000;
+  border-radius: 12px;
+
+  overflow-wrap: anywhere;
+}
+
+.message-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+
+  margin-bottom: 10px;
+}
+
+.message-card h3 {
+  color: #000000;
+  font-size: 14px;
+}
+
+.message-attendance {
+  flex-shrink: 0;
+
+  padding: 5px 8px;
+  border-radius: 20px;
+
+  background: #eee5d9;
+  color: #000000;
+  font-size: 10px;
+}
+
+.message-card p {
+  color: #000000;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+
+/* =====================================
+   WEDDING GIFT OVERLAY
+===================================== */
+
+.account-number {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.gift-button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  max-width: 55%;
+  z-index: 6;
+}
+
+.gift-button:active {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+/* POSISI TOMBOL 1 (SESUAI VIDEO CANVA) */
+.tombol-gift-1 {
+  top: 40%;
+  left: 75%;
+}
+/* POSISI TOMBOL 2 (SESUAI VIDEO CANVA) */
+.tombol-gift-2 {
+  top: 57%;
+  left: 75%;
+}
+
+.copy-message {
+  position: absolute;
+
+  top: 85%;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  padding: 8px 14px;
+
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 20px;
+
+  color: white;
+  font-size: 12px;
+  text-align: center;
+
+  z-index: 7;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 0.3s ease;
+}
+
+.copy-message.show {
+  opacity: 1;
+}
+
+
+/* =====================================
+   MUSIC BUTTON
+===================================== */
+
+.music-toggle {
+  position: fixed;
+
+  right: 18px;
+  bottom: 20px;
+
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+
+  background: rgba(35, 35, 35, 0.85);
+  color: white;
+
+  font-size: 23px;
+
+  cursor: pointer;
+  z-index: 2000;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+.music-toggle.playing {
+  animation: musicRotate 4s linear infinite;
+}
+
+@keyframes musicRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =====================================
+   DESKTOP
+===================================== */
+
+@media (min-width: 768px) {
+
+  body {
+    background: #171717;
+  }
+
+  .video-section,
+  .rsvp-section {
+    width: min(100%, 540px);
+  }
+
+  .cover-video {
+    width: min(100%, 540px);
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .cover-content {
+    width: min(100%, 540px);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+
+  .video-section,
+  .rsvp-section {
+    width: 100%;
+  }
+
+  .countdown-overlay {
+    width: 90%;
+    gap: 5px;
+  }
+
+  .maps-button {
+    width: 200px;
+  }
+
+  .rsvp-section {
+    padding: 42px 17px;
+  }
+
+  #rsvpForm {
+    padding: 19px 14px;
+  }
+
+  .music-toggle {
+    right: 12px;
+    bottom: 15px;
+    width: 40px;
+    height: 40px;
+  }
+
+}

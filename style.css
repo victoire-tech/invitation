@@ -330,7 +330,7 @@ h1 em, h2 em {
 
 .demo-image {
   height: 330px;
-  padding: 20px;
+  padding: 55px 20px 15px;
   display: grid;
   place-items: center;
   position: relative;
@@ -357,6 +357,15 @@ h1 em, h2 em {
   border-radius: 20px;
   font-size: 10px;
   color: var(--maroon);
+}
+
+/* Tambahkan kode ini untuk mengatur gambar PNG di dalam kotak demo */
+.demo-photo {
+  width: 85%;
+  height: 100%;
+  max-height: 2500px; /* Menjaga agar gambar PNG tidak keluar dari kotak setinggi 330px */
+  object-fit: contain; /* Menampilkan gambar PNG/mockup utuh tanpa terpotong */
+  display: block;
 }
 
 .demo-cover {

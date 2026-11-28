@@ -1,225 +1,418 @@
 
-// ======================================
-// 1. NAMA TAMU DARI LINK UNDANGAN
-// ======================================
-
-const params = new URLSearchParams(window.location.search);
-const guest = params.get("to");
+/* =================================
+   1. NAMA TAMU OTOMATIS
+================================= */
 
 const guestName = document.getElementById("guestName");
 
-if (guest && guestName) {
-  guestName.textContent = guest.replace(/\+/g, " ");
+const params = new URLSearchParams(window.location.search);
+
+const guest = params.get("to");
+
+if (guest) {
+    guestName.textContent = guest;
 }
 
 
-// ======================================
-// 2. BUKA UNDANGAN
-// ======================================
+/* =================================
+   2. BUKA UNDANGAN
+================================= */
 
 const cover = document.getElementById("cover");
-const invitation = document.getElementById("invitation");
+
+const mainInvitation = document.getElementById("mainInvitation");
+
 const openButton = document.getElementById("openInvitation");
+
 const music = document.getElementById("weddingMusic");
+
 const musicToggle = document.getElementById("musicToggle");
 
-let videoObserver = null;
+let invitationOpened = false;
 
-openButton.addEventListener("click", async () => {
+openButton.addEventListener("click", async function () {
 
-  // Sembunyikan cover
-  cover.style.display = "none";
+    if (invitationOpened) return;
 
-  // Tampilkan isi undangan
-  invitation.classList.remove("hidden");
+    invitationOpened = true;
 
-  // Tampilkan tombol musik
-  musicToggle.classList.remove("hidden");
+    // Sembunyikan cover
+    cover.style.display = "none";
 
-  // Mulai musik setelah interaksi pengguna
-  music.volume = 0.5;
+    // Tampilkan undangan utama
+    mainInvitation.classList.remove("hidden");
 
-  try {
-    await music.play();
-    musicToggle.textContent = "♫";
-  } catch (error) {
-    console.log("Musik belum dapat diputar:", error);
-  }
+    mainInvitation.classList.add("show");
 
-  // Aktifkan pengaturan video setelah undangan dibuka
-  startVideoObserver();
+    // Tampilkan tombol musik
+    musicToggle.classList.remove("hidden");
+
+    // Putar musik setelah interaksi pengguna
+    try {
+
+        await music.play();
+
+        musicToggle.classList.add("playing");
+
+    } catch (error) {
+
+        console.log("Musik belum dapat diputar:", error);
+
+    }
+
+    // Mulai dari bagian paling atas undangan
+    window.scrollTo({
+        top: 0,
+        behavior: "instant"
+    });
+
+    // Aktifkan sistem video
+    setupVideoObserver();
+
 });
 
 
-// ======================================
-// 3. VIDEO OTOMATIS SAAT SCROLL
-// ======================================
+/* =================================
+   3. TOMBOL MUSIK
+================================= */
 
-function startVideoObserver() {
+musicToggle.addEventListener("click", async function () {
 
-  const videos = document.querySelectorAll(".scroll-video");
+    if (music.paused) {
 
-  if (videoObserver) {
-    videoObserver.disconnect();
-  }
+        try {
 
-  videoObserver = new IntersectionObserver((entries) => {
+            await music.play();
 
-    entries.forEach((entry) => {
+            musicToggle.classList.add("playing");
 
-      const video = entry.target;
+        } catch (error) {
 
-      if (entry.isIntersecting) {
+            console.log(error);
 
-        // Video yang terlihat diputar dari awal
-        video.pause();
-        video.currentTime = 0;
+        }
 
-        video.play().catch((error) => {
-          console.log("Video tidak dapat diputar:", error);
+    } else {
+
+        music.pause();
+
+        musicToggle.classList.remove("playing");
+
+    }
+
+});
+
+
+/* =================================
+   4. VIDEO SCROLL SYSTEM
+================================= */
+
+let videoObserver;
+
+function setupVideoObserver() {
+
+    const videos = document.querySelectorAll(".section-video");
+
+    if (videoObserver) {
+        videoObserver.disconnect();
+    }
+
+    videoObserver = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            const video = entry.target;
+
+            if (entry.isIntersecting) {
+
+                // Mulai dari awal setiap kali section terlihat
+                video.currentTime = 0;
+
+                video.play().catch(error => {
+                    console.log("Video gagal diputar:", error);
+                });
+
+            } else {
+
+                // Hentikan video ketika keluar dari area tampilan
+                video.pause();
+
+                // Siapkan untuk diputar ulang ketika kembali
+                video.currentTime = 0;
+
+            }
+
         });
 
-      } else {
+    }, {
 
-        // Video yang keluar dari layar dihentikan
-        video.pause();
-
-        // Kembalikan posisi ke detik pertama
-        video.currentTime = 0;
-
-      }
+        threshold: 0.5
 
     });
 
-  }, {
-    threshold: 0.5
-  });
+    videos.forEach(video => {
 
-  videos.forEach((video) => {
-    video.muted = true;
-    video.playsInline = true;
-    videoObserver.observe(video);
-  });
+        videoObserver.observe(video);
+
+    });
 
 }
 
 
-// ======================================
-// 4. TOMBOL PLAY / PAUSE MUSIK
-// ======================================
+/* =================================
+   5. COUNTDOWN PERNIKAHAN
+================================= */
 
-musicToggle.addEventListener("click", async () => {
+// 28 Desember 2027 pukul 08.00 WIB
+const weddingDate = new Date("2027-12-28T08:00:00+07:00").getTime();
 
-  if (music.paused) {
+function updateCountdown() {
 
-    try {
-      await music.play();
-      musicToggle.textContent = "♫";
-    } catch (error) {
-      console.log("Musik tidak dapat diputar:", error);
+    const now = new Date().getTime();
+
+    const distance = weddingDate - now;
+
+    const days = document.getElementById("days");
+
+    const hours = document.getElementById("hours");
+
+    const minutes = document.getElementById("minutes");
+
+    const seconds = document.getElementById("seconds");
+
+    if (distance <= 0) {
+
+        days.textContent = "00";
+        hours.textContent = "00";
+        minutes.textContent = "00";
+        seconds.textContent = "00";
+
+        return;
+
     }
 
-  } else {
+    const d = Math.floor(distance / (1000 * 60 * 60 * 24));
 
-    music.pause();
-    musicToggle.textContent = "♪";
+    const h = Math.floor((distance / (1000 * 60 * 60)) % 24);
 
-  }
+    const m = Math.floor((distance / (1000 * 60)) % 60);
 
-});
+    const s = Math.floor((distance / 1000) % 60);
 
+    days.textContent = String(d).padStart(2, "0");
 
-// ======================================
-// 5. TOMBOL SALIN NOMOR REKENING
-// ======================================
+    hours.textContent = String(h).padStart(2, "0");
 
-// GANTI dengan nomor rekening yang sebenarnya
-const accountNumber = "1234567890";
+    minutes.textContent = String(m).padStart(2, "0");
 
-const copyButton = document.getElementById("copyAccount");
-const copyMessage = document.getElementById("copyMessage");
+    seconds.textContent = String(s).padStart(2, "0");
 
-copyButton.addEventListener("click", async () => {
+}
 
-  try {
+updateCountdown();
 
-    await navigator.clipboard.writeText(accountNumber);
+setInterval(updateCountdown, 1000);
 
-    copyMessage.textContent = "Nomor rekening berhasil disalin!";
+/* =================================
+   8. KONFIGURASI RSVP
+================================= */
 
-  } catch (error) {
-
-    // Cara alternatif jika Clipboard API tidak tersedia
-    const temporaryInput = document.createElement("textarea");
-
-    temporaryInput.value = accountNumber;
-    document.body.appendChild(temporaryInput);
-
-    temporaryInput.select();
-    document.execCommand("copy");
-
-    temporaryInput.remove();
-
-    copyMessage.textContent = "Nomor rekening berhasil disalin!";
-
-  }
-
-});
+// Ganti dengan URL Web App Google Apps Script milikmu.
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzz2KYbzmRPbcPwX7CIQenQrQFoiNQDRO-5gIrOh8BenoFQUGETEgAonxCDrTFRbojl/exec";
 
 
-// ======================================
-// 6. FORM RSVP
-// ======================================
+/* =================================
+   9. MENGIRIM RSVP
+================================= */
 
 const rsvpForm = document.getElementById("rsvpForm");
-const rsvpMessage = document.getElementById("rsvpMessage");
 
-// Isi URL Web App Google Apps Script setelah dibuat.
-// Kosongkan dahulu jika RSVP hanya ingin diuji di browser.
-const scriptURL = "";
+const rsvpStatus = document.getElementById("rsvpStatus");
 
-rsvpForm.addEventListener("submit", async (event) => {
+const submitRSVP = document.getElementById("submitRSVP");
 
-  event.preventDefault();
+rsvpForm.addEventListener("submit", async function (event) {
 
-  const formData = new FormData(rsvpForm);
+    event.preventDefault();
 
-  if (!scriptURL) {
-    rsvpMessage.textContent =
-      "Form berhasil diisi. Hubungkan Google Sheets agar RSVP tersimpan.";
-    return;
-  }
+    const name = document.getElementById("name").value.trim();
 
-  const submitButton = rsvpForm.querySelector("button[type='submit']");
+    const attendance = document.getElementById("attendance").value;
 
-  submitButton.disabled = true;
-  submitButton.textContent = "Mengirim...";
+    const message = document.getElementById("message").value.trim();
 
-  try {
+    if (!name || !attendance || !message) {
 
-    await fetch(scriptURL, {
-      method: "POST",
-      body: new URLSearchParams(formData),
-      mode: "no-cors"
-    });
+        rsvpStatus.textContent = "Lengkapi semua kolom terlebih dahulu.";
 
-    rsvpMessage.textContent =
-      "Permintaan RSVP telah dikirim. Terima kasih!";
+        return;
 
-    rsvpForm.reset();
+    }
 
-  } catch (error) {
+    if (SCRIPT_URL === "MASUKKAN_URL_GOOGLE_APPS_SCRIPT") {
 
-    rsvpMessage.textContent =
-      "Pengiriman gagal. Silakan coba kembali.";
+        rsvpStatus.textContent = "URL Google Apps Script belum diatur.";
 
-    console.error(error);
+        return;
 
-  } finally {
+    }
 
-    submitButton.disabled = false;
-    submitButton.textContent = "Kirim RSVP";
+    submitRSVP.disabled = true;
 
-  }
+    submitRSVP.textContent = "Mengirim...";
 
+    rsvpStatus.textContent = "Sedang mengirim ucapan...";
+
+    try {
+
+        const body = new URLSearchParams({
+
+            name: name,
+
+            attendance: attendance,
+
+            message: message
+
+        });
+
+        // no-cors digunakan untuk pengiriman lintas domain.
+        // Browser tidak dapat membaca respons dari mode ini.
+        await fetch(SCRIPT_URL, {
+
+            method: "POST",
+
+            mode: "no-cors",
+
+            body: body
+
+        });
+
+        rsvpStatus.textContent =
+            "Permintaan telah dikirim. Silakan periksa buku tamu beberapa saat lagi.";
+
+        rsvpForm.reset();
+
+        setTimeout(loadGuestMessages, 4000);
+
+    } catch (error) {
+
+        rsvpStatus.textContent =
+            "Pengiriman gagal. Silakan coba kembali.";
+
+        console.error(error);
+
+    } finally {
+
+        submitRSVP.disabled = false;
+
+        submitRSVP.textContent = "Kirim Ucapan";
+
+    }
+
+});
+
+
+/* =================================
+   10. MENAMPILKAN BUKU TAMU
+================================= */
+
+function loadGuestMessages() {
+
+    if (SCRIPT_URL === "MASUKKAN_URL_GOOGLE_APPS_SCRIPT") {
+
+        return;
+
+    }
+
+    const callbackName =
+        "guestbookCallback_" + Date.now();
+
+    const script = document.createElement("script");
+
+    const timeout = setTimeout(() => {
+
+        cleanup();
+
+        document.getElementById("guestMessages").textContent =
+            "Buku tamu belum dapat dimuat.";
+
+    }, 15000);
+
+    function cleanup() {
+
+        clearTimeout(timeout);
+
+        delete window[callbackName];
+
+        script.remove();
+
+    }
+
+    window[callbackName] = function (data) {
+
+        cleanup();
+
+        const container = document.getElementById("guestMessages");
+
+        container.replaceChildren();
+
+        if (!data || !Array.isArray(data.messages) ||
+            data.messages.length === 0) {
+
+            container.textContent = "Belum ada ucapan.";
+
+            return;
+
+        }
+
+        data.messages.forEach(item => {
+
+            const card = document.createElement("div");
+
+            card.className = "message-card";
+
+            const name = document.createElement("h4");
+
+            name.textContent = item.name;
+
+            const attendance = document.createElement("small");
+
+            attendance.textContent = "Kehadiran: " + item.attendance;
+
+            const message = document.createElement("p");
+
+            message.textContent = item.message;
+
+            card.append(name, attendance, message);
+
+            container.appendChild(card);
+
+        });
+
+    };
+
+    script.onerror = function () {
+
+        cleanup();
+
+        document.getElementById("guestMessages").textContent =
+            "Gagal memuat buku tamu.";
+
+    };
+
+    const separator = SCRIPT_URL.includes("?") ? "&" : "?";
+
+    script.src =
+        SCRIPT_URL +
+        separator +
+        "action=read&callback=" +
+        encodeURIComponent(callbackName);
+
+    document.body.appendChild(script);
+
+}
+
+// Muat buku tamu ketika halaman dibuka
+document.addEventListener("DOMContentLoaded", function () {
+    loadGuestMessages();
 });
