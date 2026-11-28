@@ -127,11 +127,11 @@ body {
   position: absolute;
   z-index: 20;
 
-  top: 62%;
+  top: 60%;
   left: 50%;
   transform: translate(-50%, -50%);
 
-  width: 13%;
+  width: 20%;
   max-width: 250px;
 
   padding: 0;
@@ -175,8 +175,8 @@ body {
   }
 
   .open-button {
-    top: 90%;
-    width: 40%;
+    top: 61%;
+    width: 23%;
     max-width: 300px;
   }
 
@@ -760,7 +760,7 @@ body {
   }
 
   .maps-button {
-    width: 200px;
+    width: 120px;
   }
 
   .rsvp-section {

@@ -131,7 +131,7 @@ body {
   left: 50%;
   transform: translate(-50%, -50%);
 
-  width: 13%;
+  width: 30%;
   max-width: 250px;
 
   padding: 0;
@@ -170,12 +170,12 @@ body {
   }
 
   #guestName {
-    top: 81%;
+    top: 11%;
     font-size: clamp(17px, 5vw, 22px);
   }
 
   .open-button {
-    top: 90%;
+    top: 66%;
     width: 40%;
     max-width: 300px;
   }
@@ -207,7 +207,7 @@ body {
 
 .image-button img {
   display: block;
-  width: 150%;
+  width: 90%;
   height: 100%;
   object-fit: contain;
   pointer-events: none;
