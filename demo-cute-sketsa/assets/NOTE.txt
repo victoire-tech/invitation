@@ -1,0 +1,23 @@
+script type=module
+   Import the functions you need from the SDKs you need
+  import { initializeApp } from httpswww.gstatic.comfirebasejs13.4.0firebase-app.js;
+  import { getAnalytics } from httpswww.gstatic.comfirebasejs13.4.0firebase-analytics.js;
+   TODO Add SDKs for Firebase products that you want to use
+   httpsfirebase.google.comdocswebsetup#available-libraries
+
+   Your web app's Firebase configuration
+   For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey AIzaSyB_4Ongsa3Mvubpo1-Q_qAAu5hryU5_Xgw,
+    authDomain fir-cute-sketsa.firebaseapp.com,
+    projectId fir-cute-sketsa,
+    storageBucket fir-cute-sketsa.firebasestorage.app,
+    messagingSenderId 325292058507,
+    appId 1325292058507weba039b7ea3453e307e9718e,
+    measurementId G-FH59F4GHY0
+  };
+
+   Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+script

@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>The Wedding of Faris & Heldy</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- MUSIK UNDANGAN -->
+  <audio id="weddingMusic" loop>
+    <source src="asset/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- COVER PEMBUKA -->
+  <div id="cover" class="cover">
+
+    <video class="cover-video" autoplay muted playsinline>
+      <source src="assets/OPENING.mp4" type="video/mp4">
+    </video>
+
+    <div class="cover-overlay">
+
+      <p class="guest-label">Kepada Yth.</p>
+
+      <h3 id="guestName">Tamu Undangan</h3>
+
+      <button id="openInvitation" class="open-button">
+        ✦ Buka Undangan ✦
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- ISI UNDANGAN -->
+  <main id="invitation" class="invitation hidden">
+
+    <!-- BAGIAN SURAH -->
+    <section class="page">
+      <video class="scroll-video" muted playsinline preload="auto">
+        <source src="assets/SURAH.mp4" type="video/mp4">
+      </video>
+    </section>
+
+
+    <!-- BAGIAN MEMPELAI -->
+    <section class="page">
+      <video class="scroll-video" muted playsinline preload="auto">
+        <source src="assets/MEMPELAI.mp4" type="video/mp4">
+      </video>
+    </section>
+
+
+    <!-- BAGIAN TANGGAL DAN LOKASI -->
+    <section class="page">
+
+      <video class="scroll-video" muted playsinline preload="auto">
+        <source src="assets/TANGGAL.mp4" type="video/mp4">
+      </video>
+
+      <!-- TOMBOL GOOGLE MAPS -->
+      <a
+        href="https://maps.app.goo.gl/UKMyAzwxLqCT4Mwf9"
+        target="_blank"
+        rel="noopener"
+        class="maps-button"
+      >
+        Lihat Lokasi
+      </a>
+
+    </section>
+
+    <!-- OUR GALLERY -->
+    <section class="page">
+      <video class="scroll-video" muted playsinline preload="auto">
+        <source src="assets/OUR_GALLERY.mp4" type="video/mp4">
+      </video>
+    </section>
+
+    <!-- BAGIAN RSVP -->
+    <section class="page">
+
+      <img src="assets/RSVP.jpg" alt="Konfirmasi Kehadiran">
+
+      <div class="rsvp-overlay">
+
+        <form id="rsvpForm">
+
+          <input
+            type="text"
+            name="name"
+            placeholder="Nama Lengkap"
+            required
+          >
+
+          <select name="attendance" required>
+            <option value="">Konfirmasi Kehadiran</option>
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Maaf, belum bisa hadir</option>
+          </select>
+
+          <textarea
+            name="message"
+            placeholder="Ucapan dan doa"
+            rows="3"
+          ></textarea>
+
+          <button type="submit">
+            Kirim RSVP
+          </button>
+
+          <p id="rsvpMessage"></p>
+
+        </form>
+
+      </div>
+
+    </section>
+
+    <!-- BAGIAN PENUTUP -->
+    <section class="page">
+
+      <video class="scroll-video" muted playsinline preload="auto">
+        <source src="assets/ENDING.mp4" type="video/mp4">
+      </video>
+
+    </section>
+
+  </main>
+
+
+  <!-- TOMBOL MUSIK -->
+  <button id="musicToggle" class="music-button hidden">
+    ♫
+  </button>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
