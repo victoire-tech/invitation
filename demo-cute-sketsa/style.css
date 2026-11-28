@@ -20,10 +20,10 @@ body {
 }
 
 
-.agrave-pro-<uniquifier> {
+.agrave-pro-regular {
   font-family: "Agrave Pro", cursive;
   font-optical-sizing: auto;
-  font-weight: <weight>;
+  font-weight: 400;
   font-style: normal;
 }
 
@@ -433,7 +433,7 @@ body {
 .section-heading p {
   color: #faf2f2;
   font-size: 16px;
-  line-height: ;
+  line-height: 1.6;
   font-family: 'Agrave Pro', cursive;
 }
 

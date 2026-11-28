@@ -194,78 +194,21 @@ h1 em, h2 em {
 /* HERO MOCKUP */
 
 .hero-visual {
-  min-height: 430px;
-  position: relative;
-  display: grid;
-  place-items: center;
-}
-
-.invite-stack {
-  width: 280px;
-  height: 370px;
-  position: relative;
-  transform: rotate(4deg);
-}
-
-.invite-back {
-  position: absolute;
-  inset: 12px -12px -12px 12px;
-  background: #d8b1ad;
-  border-radius: 5px;
-  transform: rotate(-7deg);
-}
-
-.invite-card {
-  position: absolute;
-  inset: 0;
-  background: #fffdf9;
-  border: 1px solid #ead7cf;
-  box-shadow: var(--shadow);
+  width: 100%;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 25px;
+  justify-content: auto;
 }
 
-.invite-label, .invite-card p {
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: #98747a;
+.full-hero-photo {
+  width: 100%;
+  max-width: 560px; /* Sesuaikan lebar maksimal foto di sini */
+  max-height: 560px; /* Sesuaikan tinggi foto di sini */
+  height: auto;
+  object-fit: contain; /* Agar foto penuh dan tidak gepeng */
+  display: block;
 }
 
-.invite-flower {
-  font-size: 55px;
-  color: #b78389;
-  margin: 20px 0 5px;
-}
-
-.invite-card h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 43px;
-  line-height: 1.2;
-  color: var(--maroon);
-}
-
-.invite-card h2 span {
-  font-size: 25px;
-  font-style: italic;
-}
-
-.invite-line {
-  width: 60px;
-  height: 1px;
-  background: #d9b6ae;
-  margin: 22px 0;
-}
-
-.invite-bottom {
-  margin-top: 30px;
-  font-family: 'Playfair Display', serif;
-  font-size: 14px;
-  color: #a47a7f;
-}
 
 .floating {
   position: absolute;
